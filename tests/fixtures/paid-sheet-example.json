@@ -1,0 +1,18 @@
+{
+  "_note": "Values read from the paid Cost Per Mile Calculator's Example workbook after LibreOffice recalculated it (Dec 18, 2026). Used to check that this free page gives the same answers.",
+  "costInputs": { "monthlyMiles": 10000, "monthlyFixed": 4750, "dieselPrice": 3.75, "mpg": 6.5, "otherPerMile": 0.29 },
+  "operatingCostPerMile": 1.34192307692308,
+  "payPerMile": 0.6,
+  "feePct": 3,
+  "marginPct": 10,
+  "breakEvenPerTotalMile": 1.38342585249802,
+  "lowestPerTotalMile": 2.00198255352895,
+  "targetPerTotalMile": 2.23209549071618,
+  "loads": [
+    { "name": "Indy to Columbus OH", "rate": 900,  "loaded": 175,  "deadhead": 25,  "leftAfterCostsAndPay": 484.615384615385,  "verdict": "Good load" },
+    { "name": "Indy to Atlanta",     "rate": 1500, "loaded": 535,  "deadhead": 60,  "leftAfterCostsAndPay": 299.555769230769,  "verdict": "Good load" },
+    { "name": "Indy to Dallas",      "rate": 2100, "loaded": 915,  "deadhead": 120, "leftAfterCostsAndPay": 27.1096153846156,  "verdict": "OK: pays you, thin margin" },
+    { "name": "Indy to Laredo",      "rate": 2300, "loaded": 1190, "deadhead": 90,  "leftAfterCostsAndPay": -254.661538461538, "verdict": "Covers the truck, not you" },
+    { "name": "Indy to Denver",      "rate": 1450, "loaded": 1080, "deadhead": 40,  "leftAfterCostsAndPay": -768.453846153846, "verdict": "Loses money" }
+  ]
+}
