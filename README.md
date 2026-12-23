@@ -2,6 +2,10 @@
 
 **[Try the demo](https://donalddlawrence.com/load-profit-checker.html)** — Estimate load break-even and target rates with your own assumptions, including deadhead miles.
 
+![Load profit checker demo screenshot: sample offer and truck break-even, owner pay, target margin and deadhead effect.](docs/live-demo-screenshot-2026-12-22.jpg)
+
+*Live demo screenshot: built-in illustrative example, not an actual load or income promise.*
+
 A free one-page tool for owner-operators that answers one question before you book a load:
 
 **What rate makes this load worth taking?**
@@ -68,5 +72,3 @@ This page checks one load at a time. The [Cost Per Mile Calculator](https://dond
 A planning tool, not tax or financial advice. Income and self-employment taxes are not included.
 
 Built by Don Lawrence, former owner of a small trucking company.
-
-<img width="1348" height="926" alt="clipboard" src="https://github.com/user-attachments/assets/15ce5622-94fe-483f-b102-840d2ae3efc1" />
