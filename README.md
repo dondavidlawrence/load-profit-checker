@@ -68,3 +68,5 @@ This page checks one load at a time. The [Cost Per Mile Calculator](https://dond
 A planning tool, not tax or financial advice. Income and self-employment taxes are not included.
 
 Built by Don Lawrence, former owner of a small trucking company.
+
+<img width="1348" height="926" alt="clipboard" src="https://github.com/user-attachments/assets/15ce5622-94fe-483f-b102-840d2ae3efc1" />
