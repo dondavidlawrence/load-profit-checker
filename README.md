@@ -1,5 +1,7 @@
 # Load Profit Checker
 
+**[Try the demo](https://donalddlawrence.com/load-profit-checker.html)** — Estimate load break-even and target rates with your own assumptions, including deadhead miles.
+
 A free one-page tool for owner-operators that answers one question before you book a load:
 
 **What rate makes this load worth taking?**
@@ -55,7 +57,7 @@ node --test
 
 1. Push this folder to a public GitHub repository named `load-profit-checker`.
 2. In the repository, open **Settings > Pages**, set **Source** to *Deploy from a branch*, pick `main` and `/ (root)`, and save.
-3. The page appears at `https://<your-username>.github.io/load-profit-checker/` within a few minutes.
+3. The page appears at `https://dondavidlawrence.github.io/load-profit-checker/` within a few minutes.
 
 ## Want to check more than one load?
 
