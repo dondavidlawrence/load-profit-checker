@@ -72,3 +72,7 @@ This page checks one load at a time. The [Cost Per Mile Calculator](https://dond
 A planning tool, not tax or financial advice. Income and self-employment taxes are not included.
 
 Built by Don Lawrence, former owner of a small trucking company.
+
+## Ownership and permissions
+
+Project by Donald Lawrence. © 2026 Donald Lawrence, to the extent protected by applicable law. All rights reserved except as expressly licensed or otherwise permitted by law. Publicly available for portfolio review and exploration; sharing a link is welcome. There is no general license to reproduce, redistribute or commercialize protectable original material. Existing licenses, third-party terms, GitHub's terms and lawful uses remain unaffected. For reuse permissions or a commercial pilot, see [portfolio ownership and permissions](https://donalddlawrence.com/permissions.html).
