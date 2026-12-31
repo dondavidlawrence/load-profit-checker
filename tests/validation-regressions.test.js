@@ -1,0 +1,11 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const C=require("../calc.js");
+const load={loadedMiles:400,deadheadMiles:50,costPerMile:1.45,payPerMile:.60,feePct:3,marginPct:10,rate:1000};
+const costs={monthlyMiles:10000,monthlyFixed:4750,dieselPrice:3.75,mpg:6.5,otherPerMile:.29};
+for(const key of Object.keys(load)) test("reject negative "+key+" with its field",()=>{const r=C.checkLoad({...load,[key]:"-5"});assert.equal(r.ok,false);assert.equal(r.field,key);assert.match(r.error,/cannot be negative/);});
+for(const key of Object.keys(costs)) test("reject negative estimate "+key+" with its field",()=>{const r=C.costPerMile({...costs,[key]:"-1"});assert.equal(r.ok,false);assert.equal(r.field,key);assert.match(r.error,/cannot be negative/);});
+test("blanks and true zero optional load fields still produce an identical calculation",()=>{const keys=["deadheadMiles","payPerMile","feePct","marginPct","rate"];let blank={...load},zero={...load};for(const k of keys){blank[k]="";zero[k]=0;}assert.deepEqual(C.checkLoad(blank),C.checkLoad(zero));assert.ok(C.checkLoad(blank).ok);});
+test("blanks and true zero optional cost estimate fields still match",()=>{const keys=["monthlyFixed","dieselPrice","otherPerMile"];let blank={...costs},zero={...costs};for(const k of keys){blank[k]="";zero[k]=0;}assert.deepEqual(C.costPerMile(blank),C.costPerMile(zero));assert.ok(C.costPerMile(blank).ok);});
+test("formatting, decimal values and fee/margin range retained",()=>{assert.deepEqual(C.checkLoad({...load,rate:"$1,000",feePct:"3%",payPerMile:".60"}),C.checkLoad(load));assert.equal(C.checkLoad({...load,feePct:50}).field,"feePct");assert.equal(C.checkLoad({...load,feePct:49,marginPct:51}).field,"marginPct");});
+test("invalid nonempty input is not silently zero",()=>{assert.equal(C.checkLoad({...load,deadheadMiles:"7abc"}).field,"deadheadMiles");assert.equal(C.checkLoad({...load,rate:"unknown"}).field,"rate");assert.equal(C.costPerMile({...costs,monthlyFixed:"not known"}).field,"monthlyFixed");});
