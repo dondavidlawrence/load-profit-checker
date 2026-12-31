@@ -13,33 +13,53 @@
     return isFinite(n) ? n : 0;
   }
 
+  function readNonnegative(i, fields) {
+    var values = {};
+    for (var key in fields) {
+      var raw = i[key];
+      var label = fields[key];
+      if (raw == null || (typeof raw === "string" && raw.trim() === "")) {
+        values[key] = 0;
+        continue;
+      }
+      var clean = typeof raw === "string" ? raw.trim().replace(/[$,%\s]/g, "") : raw;
+      var n = typeof clean === "number" ? clean :
+        typeof clean === "string" && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(clean) ? Number(clean) : NaN;
+      if (!Number.isFinite(n)) return { ok: false, field: key, error: label + " must be a valid number." };
+      if (n < 0) return { ok: false, field: key, error: label + " cannot be negative." };
+      values[key] = n === 0 ? 0 : n;
+    }
+    return { ok: true, values: values };
+  }
+
   // Quick operating cost per mile from a normal month.
   function costPerMile(e) {
-    var miles = num(e.monthlyMiles);
-    var mpg = num(e.mpg);
-    if (miles <= 0) return { ok: false, error: "Enter the miles you drive in a normal month." };
-    if (mpg <= 0) return { ok: false, error: "Enter your average miles per gallon." };
-    var fixed = num(e.monthlyFixed) / miles;
-    var fuel = num(e.dieselPrice) / mpg;
-    var other = num(e.otherPerMile);
+    var parsed = readNonnegative(e, { monthlyMiles: "Miles in a normal month", monthlyFixed: "Fixed bills per month",
+      dieselPrice: "Diesel price per gallon", mpg: "Miles per gallon", otherPerMile: "Maintenance, tires and other per mile" });
+    if (!parsed.ok) return parsed;
+    var v = parsed.values, miles = v.monthlyMiles, mpg = v.mpg;
+    if (miles <= 0) return { ok: false, field: "monthlyMiles", error: "Enter the miles you drive in a normal month." };
+    if (mpg <= 0) return { ok: false, field: "mpg", error: "Enter your average miles per gallon." };
+    var fixed = v.monthlyFixed / miles;
+    var fuel = v.dieselPrice / mpg;
+    var other = v.otherPerMile;
     return { ok: true, fixed: fixed, fuel: fuel, other: other, total: fixed + fuel + other };
   }
 
   // One load. Inputs: loadedMiles, deadheadMiles, costPerMile, payPerMile,
   // feePct and marginPct as percents (3 means 3%), rate (optional, total $ offered).
   function checkLoad(i) {
-    var loaded = num(i.loadedMiles);
-    var dead = Math.max(0, num(i.deadheadMiles));
-    var op = num(i.costPerMile);
-    var pay = Math.max(0, num(i.payPerMile));
-    var fee = num(i.feePct) / 100;
-    var margin = Math.max(0, num(i.marginPct)) / 100;
-    var rate = num(i.rate);
+    var parsed = readNonnegative(i, { loadedMiles: "Loaded miles", deadheadMiles: "Empty miles to pick up",
+      rate: "Rate offered", costPerMile: "Cost per mile", payPerMile: "Your pay per mile",
+      feePct: "Percent fees", marginPct: "Profit margin" });
+    if (!parsed.ok) return parsed;
+    var v = parsed.values, loaded = v.loadedMiles, dead = v.deadheadMiles, op = v.costPerMile;
+    var pay = v.payPerMile, fee = v.feePct / 100, margin = v.marginPct / 100, rate = v.rate;
 
-    if (loaded <= 0) return { ok: false, error: "Enter the loaded miles for this load." };
-    if (op <= 0) return { ok: false, error: "Enter your cost per mile." };
-    if (fee < 0 || fee >= 0.5) return { ok: false, error: "Percent fees should be between 0 and 50." };
-    if (fee + margin >= 1) return { ok: false, error: "Fees plus profit margin must be under 100%." };
+    if (loaded <= 0) return { ok: false, field: "loadedMiles", error: "Enter the loaded miles for this load." };
+    if (op <= 0) return { ok: false, field: "costPerMile", error: "Enter your cost per mile." };
+    if (fee >= 0.5) return { ok: false, field: "feePct", error: "Percent fees must be at least 0 and less than 50." };
+    if (fee + margin >= 1) return { ok: false, field: "marginPct", error: "Fees plus profit margin must be under 100%." };
 
     var total = loaded + dead;
     function level(perTotalMile) {
