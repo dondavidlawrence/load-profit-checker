@@ -29,6 +29,7 @@
   .hint { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
   .field { position: relative; }
   .field input { width: 100%; padding: 10px 12px; font-size: 1rem; border: 1px solid #b9c4d2; border-radius: 7px; background: #fffbea; color: var(--ink); }
+  .field input[aria-invalid="true"] { border: 2px solid var(--loses); }
   .field input:focus { outline: 2px solid var(--gold); border-color: var(--navy2); }
   .pre, .suf { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: .95rem; }
   .pre { left: 11px; } .suf { right: 11px; }
