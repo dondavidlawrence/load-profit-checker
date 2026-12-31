@@ -34,17 +34,33 @@
       "</td><td>" + usd(lvl.total) + "</td><td>" + cents(lvl.perLoadedMile) + "</td><td>" + cents(lvl.perTotalMile) + "</td></tr>";
   }
 
+  var loadFields = { loadedMiles: "loaded", deadheadMiles: "deadhead", rate: "rate", costPerMile: "cpm",
+    payPerMile: "pay", feePct: "fee", marginPct: "margin" };
+  var estimateFields = { monthlyMiles: "eMiles", monthlyFixed: "eFixed", dieselPrice: "eDiesel", mpg: "eMpg", otherPerMile: "eOther" };
+  function clearInvalid(fields) {
+    Object.keys(fields).forEach(function (key) {
+      var el = $(fields[key]); el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby");
+    });
+  }
+  function markInvalid(fields, key, messageId) {
+    if (!fields[key]) return;
+    var el = $(fields[key]);
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", messageId);
+  }
   function render() {
     var box = $("results");
-    var hasAny = $("loaded").value !== "" || $("cpm").value !== "";
+    clearInvalid(loadFields);
+    var hasAny = Object.keys(loadFields).some(function (key) { return $(loadFields[key]).value.trim() !== ""; });
     var r = C.checkLoad({
       loadedMiles: $("loaded").value, deadheadMiles: $("deadhead").value, rate: $("rate").value,
       costPerMile: $("cpm").value, payPerMile: $("pay").value, feePct: $("fee").value, marginPct: $("margin").value
     });
     var h = "<h2>Rates for this load</h2>";
     if (!r.ok) {
-      box.innerHTML = h + (hasAny ? '<p class="error">' + esc(r.error) + "</p>"
+      box.innerHTML = h + (hasAny ? '<p id="load-error" class="error">' + esc(r.error) + "</p>"
         : '<p class="empty">Enter the loaded miles and your cost per mile to see the rates.</p>');
+      if (hasAny) markInvalid(loadFields, r.field, "load-error");
       return;
     }
 
@@ -91,11 +107,13 @@
   }
 
   function renderEstimate() {
+    clearInvalid(estimateFields);
     var e = C.costPerMile({ monthlyMiles: $("eMiles").value, monthlyFixed: $("eFixed").value,
       dieselPrice: $("eDiesel").value, mpg: $("eMpg").value, otherPerMile: $("eOther").value });
     var any = ["eMiles", "eFixed", "eDiesel", "eMpg", "eOther"].some(function (id) { return $(id).value !== ""; });
+    $("estOut").classList.toggle("error", any && !e.ok);
     if (!any) { $("estOut").textContent = ""; return null; }
-    if (!e.ok) { $("estOut").textContent = e.error; return null; }
+    if (!e.ok) { $("estOut").textContent = e.error; markInvalid(estimateFields, e.field, "estOut"); return null; }
     $("estOut").textContent = "About " + perMi(e.total) + ": fixed " + perMi(e.fixed) + ", fuel " + perMi(e.fuel) + ", other " + perMi(e.other) + ".";
     return e;
   }
